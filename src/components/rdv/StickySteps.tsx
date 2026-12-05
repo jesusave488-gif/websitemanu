@@ -1,18 +1,17 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Shot } from "@/content/rdv";
-import { Mockup } from "./Mockups";
+import { LivePhone } from "./Mockups";
 import s from "./rdv.module.css";
 
 type Step = { title: string; text: string; shot: Shot };
 
 /**
  * Le rendez-vous en 4 étapes : sur ordinateur, le texte défile à gauche et un grand iPhone
- * reste fixe à droite ; son écran change en fondu croisé à chaque étape.
- * Sur mobile (ou sans JavaScript), chaque étape s'affiche avec son propre iPhone.
+ * reste fixe à droite ; son écran change en fondu croisé à chaque étape, et seul l'écran
+ * actif défile. Sur mobile (ou sans JavaScript), chaque étape s'affiche avec son propre iPhone.
  */
 export default function StickySteps({ steps, locale }: { steps: Step[]; locale: Locale }) {
   const [active, setActive] = useState(0);
@@ -30,8 +29,6 @@ export default function StickySteps({ steps, locale }: { steps: Step[]; locale: 
     return () => io.disconnect();
   }, []);
 
-  const first = steps[0].shot;
-
   return (
     <div className={s.sticky}>
       <ol className={s.stickyText}>
@@ -48,20 +45,20 @@ export default function StickySteps({ steps, locale }: { steps: Step[]; locale: 
             <h3>{step.title}</h3>
             <p>{step.text}</p>
             {/* Sur mobile : l'iPhone de l'étape, à la place du téléphone fixe. */}
-            <Mockup shot={step.shot} locale={locale} sizes="(max-width: 900px) 80vw, 1px" className={s.stepPhone} />
+            <LivePhone shot={step.shot} alt={step.shot.alt[locale]} sizes="(max-width: 900px) 70vw, 1px" live={i === active} className={s.stepPhone} />
           </li>
         ))}
       </ol>
 
       <div className={s.stickyAside} aria-hidden="true">
-        <div className={s.stickyStage} style={{ aspectRatio: `${first.width} / ${first.height}` }}>
+        <div className={s.stickyStage}>
           {steps.map((step, i) => (
-            <Image
+            <LivePhone
               key={step.title}
-              src={step.shot.src}
+              shot={step.shot}
               alt=""
-              fill
-              sizes="(max-width: 900px) 1px, 420px"
+              sizes="(max-width: 900px) 1px, 380px"
+              live={i === active}
               className={`${s.stageImg} ${i === active ? s.stageOn : ""}`}
             />
           ))}

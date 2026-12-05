@@ -1,6 +1,7 @@
 // TODO avant mise en ligne publique : remplacer les mockups Apple par des coques génériques/licenciées + accord de la Ligue
 // (les coques d'appareils viennent des Apple Design Resources : usage limité à la phase de test).
 import type { Locale } from "@/i18n/config";
+import { phone } from "./rdvPhone";
 
 /**
  * Étude de cas « RDV The App ».
@@ -25,7 +26,10 @@ const shot = (src: string, width: number, height: number, fr: string, en: string
   alt: { fr, en },
 });
 
-const iphone = (name: string, fr: string, en: string) => shot(`mockups/iphone-${name}.webp`, 757, 1400, fr, en);
+/** Hauteur (px, largeur 780 = 390 pt @2x) du contenu de chaque écran, sous la barre d'état. */
+const screenHeights = { aujourdhui: 1620, medite: 2258, journal: 3066, pause: 1878, bible: 3456, visle: 2316 };
+/** Écran complet de l'app (contenu pleine hauteur, sans barre d'état), affiché dans la coque `phone`. */
+const iphone = (name: keyof typeof screenHeights, fr: string, en: string) => shot(`screens/${name}.webp`, 780, screenHeights[name], fr, en);
 const mac = (name: string, fr: string, en: string) => shot(`mockups/mac-${name}.webp`, 2400, 1581, fr, en);
 
 /** Mockups fournis (fond transparent, ombre incluse) : utilisés tels quels. */
@@ -34,6 +38,8 @@ export const shots = {
   etapes4: shot("mockups/etapes-4.webp", 2400, 1292, "Les 4 étapes du rendez-vous sur quatre iPhone : Fais une pause, Lis ta Bible, Médite, Vis-le", "The 4 steps of the meditation on four iPhones: Pause, Read your Bible, Meditate, Live it"),
   autour4: shot("mockups/autour-4.webp", 2400, 1292, "Autour de la méditation : écran de fin, Journal, Archives et Communauté", "Around the meditation: end screen, Journal, Archive and Community"),
   combo: shot("mockups/combo-studio-app.webp", 2400, 1612, "Le studio de rédaction sur un MacBook, à côté de l'app sur un iPhone", "The editorial studio on a MacBook, next to the app on an iPhone"),
+  aujourdhui: iphone("aujourdhui", "Écran Aujourd'hui de RDV The App : la méditation du jour et la semaine en cours", "RDV The App Today screen: the day's meditation and the current week"),
+  journal: iphone("journal", "Écran Journal de RDV The App : réflexions et versets surlignés", "RDV The App Journal screen: reflections and highlighted verses"),
   pause: iphone("pause", "Écran Fais une pause de RDV The App : une prière pour commencer et des chants à écouter", "RDV The App Pause screen: an opening prayer and songs to listen to"),
   bible: iphone("bible", "Écran Lis ta Bible de RDV The App : le passage de Colossiens à lire ou à écouter", "RDV The App Read your Bible screen: the Colossians passage to read or listen to"),
   medite: iphone("medite", "Écran Médite de RDV The App : questions d'observation sur Colossiens 1.24", "RDV The App Meditate screen: observation questions on Colossians 1.24"),
@@ -55,9 +61,8 @@ export type ShotKey = keyof typeof shots;
 export const video = {
   src: `${BASE}/video/rdv-the-app-presentation.mp4`,
   poster: `${BASE}/video/poster.webp`,
-  frame: { src: `${BASE}/mockups/iphone-cadre-video.webp`, width: 1350, height: 2760 },
-  // Zone de l'écran dans la coque (en % de la coque), d'après iphone-cadre-video.json.
-  screen: { left: 5.33, top: 2.5, width: 89.33, height: 95 },
+  frame: phone.frame,
+  screen: phone.screen,
 };
 
 export const ogImage = { src: `${BASE}/og.jpg`, width: 1200, height: 630 };

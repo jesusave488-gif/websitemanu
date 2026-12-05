@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Newsreader } from "next/font/google";
 import type { Locale } from "@/i18n/config";
 import { PROTOTYPE_URL, rdvDict, shots, video, type ShotKey } from "@/content/rdv";
-import { Mockup } from "./Mockups";
+import { LivePhone, Mockup } from "./Mockups";
 import StickySteps from "./StickySteps";
 import VideoPlayer from "./VideoPlayer";
 import ReadingProgress from "./ReadingProgress";
@@ -55,7 +55,12 @@ export default function RdvCaseStudy({ locale }: { locale: Locale }) {
             </dl>
           </div>
           <figure className={s.heroVisual}>
-            <Mockup shot={shots.heroTrio} locale={locale} sizes="(max-width: 900px) 92vw, 60vw" priority />
+            {/* Trois iPhone dont l'écran défile : Médite, Aujourd'hui au centre, Journal. */}
+            <div className={s.trio} role="img" aria-label={shots.heroTrio.alt[locale]}>
+              <LivePhone shot={shots.medite} alt="" sizes="(max-width: 900px) 28vw, 240px" delay={3} className={s.trioSide} />
+              <LivePhone shot={shots.aujourdhui} alt="" sizes="(max-width: 900px) 34vw, 290px" priority className={s.trioMain} />
+              <LivePhone shot={shots.journal} alt="" sizes="(max-width: 900px) 28vw, 240px" delay={6} className={s.trioSide} />
+            </div>
             <figcaption className={s.demo}>{t.demo}</figcaption>
           </figure>
         </div>
