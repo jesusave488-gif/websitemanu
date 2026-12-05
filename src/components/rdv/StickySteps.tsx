@@ -4,15 +4,15 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Shot } from "@/content/rdv";
-import { Phone } from "./Mockups";
+import { Mockup } from "./Mockups";
 import s from "./rdv.module.css";
 
 type Step = { title: string; text: string; shot: Shot };
 
 /**
- * Section phare : sur ordinateur, un téléphone reste fixe pendant que les 4 étapes défilent ;
- * l'écran change en fondu à chaque étape. Sur mobile (ou sans JavaScript), chaque étape
- * s'affiche avec sa propre capture, l'une sous l'autre.
+ * Le rendez-vous en 4 étapes : sur ordinateur, le texte défile à gauche et un grand iPhone
+ * reste fixe à droite ; son écran change en fondu croisé à chaque étape.
+ * Sur mobile (ou sans JavaScript), chaque étape s'affiche avec son propre iPhone.
  */
 export default function StickySteps({ steps, locale }: { steps: Step[]; locale: Locale }) {
   const [active, setActive] = useState(0);
@@ -30,27 +30,11 @@ export default function StickySteps({ steps, locale }: { steps: Step[]; locale: 
     return () => io.disconnect();
   }, []);
 
+  const first = steps[0].shot;
+
   return (
     <div className={s.sticky}>
-      <div className={s.stickyPhone} aria-hidden="true">
-        <div className={s.phone}>
-          <div className={s.screen}>
-            {steps.map((step, i) => (
-              <Image
-                key={step.title}
-                src={step.shot.src}
-                alt=""
-                fill
-                sizes="360px"
-                className={`${s.screenImg} ${s.fade} ${i === active ? s.fadeOn : ""}`}
-              />
-            ))}
-            <span className={s.island} />
-          </div>
-        </div>
-      </div>
-
-      <ol className={s.stickySteps}>
+      <ol className={s.stickyText}>
         {steps.map((step, i) => (
           <li
             key={step.title}
@@ -60,14 +44,29 @@ export default function StickySteps({ steps, locale }: { steps: Step[]; locale: 
             }}
             className={`${s.stickyStep} ${i === active ? s.stepOn : ""}`}
           >
-            <span className={s.stepNum}>{i + 1}</span>
+            <span className={s.stepNum} aria-hidden="true">{i + 1}</span>
             <h3>{step.title}</h3>
             <p>{step.text}</p>
-            {/* Capture visible sur mobile, à la place du téléphone fixe. */}
-            <Phone shot={step.shot} locale={locale} sizes="(max-width: 900px) 70vw, 1px" className={s.stepPhone} />
+            {/* Sur mobile : l'iPhone de l'étape, à la place du téléphone fixe. */}
+            <Mockup shot={step.shot} locale={locale} sizes="(max-width: 900px) 80vw, 1px" className={s.stepPhone} />
           </li>
         ))}
       </ol>
+
+      <div className={s.stickyAside} aria-hidden="true">
+        <div className={s.stickyStage} style={{ aspectRatio: `${first.width} / ${first.height}` }}>
+          {steps.map((step, i) => (
+            <Image
+              key={step.title}
+              src={step.shot.src}
+              alt=""
+              fill
+              sizes="(max-width: 900px) 1px, 420px"
+              className={`${s.stageImg} ${i === active ? s.stageOn : ""}`}
+            />
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

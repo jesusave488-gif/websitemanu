@@ -9,7 +9,7 @@ const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 await mkdir(OUT, { recursive: true });
 
 const browser = await chromium.launch({ executablePath: EDGE });
-for (const width of [375, 768, 1280, 1440]) {
+for (const width of (process.env.WIDTHS ?? "390,768,1440").split(",").map(Number)) {
   const ctx = await browser.newContext({ viewport: { width, height: 900 } });
   const page = await ctx.newPage();
   const errors = [];

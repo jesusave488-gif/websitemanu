@@ -1,3 +1,5 @@
+// TODO avant mise en ligne publique : remplacer les mockups Apple par des coques génériques/licenciées + accord de la Ligue
+// (les coques d'appareils viennent des Apple Design Resources : usage limité à la phase de test).
 import type { Locale } from "@/i18n/config";
 
 /**
@@ -5,76 +7,87 @@ import type { Locale } from "@/i18n/config";
  *
  * PROTOTYPE_URL : lien du bouton « Essayer le prototype ». À changer ici seulement
  * (en attente de l'accord de la Ligue pour le rendre public). Laisser "" masque les boutons.
+ *
+ * Règles de contenu : chiffres autorisés seulement 20 minutes, 4 étapes, 14 pays, 365 jours.
+ * Jamais « 3 minutes ». L'app n'est pas publiée : statut « prototype ».
  */
 export const PROTOTYPE_URL = "https://rdvthebook.vercel.app/application";
 
-/** Dossier des images optimisées (voir tools/rdv/optimize.mjs). */
-const IMG = "/projects/rdv-the-app";
+const BASE = "/projects/rdv-the-app";
 
-/** Une image avec ses dimensions réelles (pour éviter les sauts de mise en page). */
+/** Une image avec ses dimensions réelles (ratio natif, aucun recadrage). */
 export type Shot = { src: string; width: number; height: number; alt: Record<Locale, string> };
 
 const shot = (src: string, width: number, height: number, fr: string, en: string): Shot => ({
-  src: `${IMG}/${src}`,
+  src: `${BASE}/${src}`,
   width,
   height,
   alt: { fr, en },
 });
 
+const iphone = (name: string, fr: string, en: string) => shot(`mockups/iphone-${name}.webp`, 757, 1400, fr, en);
+const mac = (name: string, fr: string, en: string) => shot(`mockups/mac-${name}.webp`, 2400, 1581, fr, en);
+
+/** Mockups fournis (fond transparent, ombre incluse) : utilisés tels quels. */
 export const shots = {
-  // Écrans de l'app (780 px de large ; la hauteur suit la page entière de l'écran).
-  bienvenue: shot("app/bienvenue.webp", 780, 1747, "Écran d'accueil de RDV The App : « Ton rendez-vous quotidien avec Dieu »", "RDV The App welcome screen: “Ton rendez-vous quotidien avec Dieu”"),
-  aujourdhui: shot("app/aujourdhui.webp", 780, 1708, "Écran Aujourd'hui : la méditation du jour et le suivi de la semaine", "Today screen: the day's meditation and the week tracker"),
-  pause: shot("app/pause.webp", 780, 1966, "Étape Fais une pause : une prière pour commencer et des chants à écouter", "Pause step: an opening prayer and songs to listen to"),
-  bible: shot("app/bible.webp", 780, 3544, "Étape Lis ta Bible : le passage du jour à lire ou à écouter", "Read your Bible step: the day's passage to read or listen to"),
-  medite: shot("app/medite.webp", 780, 2346, "Étape Médite : les questions du jour et le renvoi à RDV The Book", "Meditate step: the day's questions and the link to RDV The Book"),
-  visle: shot("app/visle.webp", 780, 2404, "Étape Vis-le : deux défis, une prière et le verset à partager", "Live it step: two challenges, a prayer and the verse to share"),
-  partager: shot("app/partager.webp", 780, 1688, "Fin du rendez-vous : félicitations et série de jours", "End of the meditation: congratulations and day streak"),
-  journal: shot("app/journal.webp", 780, 3154, "Journal : réflexions, notes vocales et versets surlignés", "Journal: reflections, voice notes and highlighted verses"),
-  archives: shot("app/archives.webp", 780, 2782, "Archives : les méditations passées et les jours à rattraper", "Archive: past meditations and days to catch up on"),
-  communaute: shot("app/communaute.webp", 780, 2064, "Communauté : la Ligue du pays et le mur d'encouragement", "Community: the country's League and the encouragement wall"),
-  // Studio web.
-  calendrier: shot("studio/calendrier.webp", 2400, 1500, "Studio web : calendrier des méditations de l'année avec leur statut", "Web studio: the year's meditation calendar with each status"),
-  editeur: shot("studio/editeur.webp", 2400, 1500, "Studio web : éditeur en 4 étapes avec aperçu en direct sur un téléphone", "Web studio: 4-step editor with a live phone preview"),
-  moderation: shot("studio/communaute.webp", 2400, 1500, "Studio web : modération des messages signalés sur le mur d'encouragement", "Web studio: moderating reported posts on the encouragement wall"),
-  cantiques: shot("studio/cantiques.webp", 1200, 750, "Studio web : bibliothèque de cantiques avec paroles", "Web studio: hymn library with lyrics"),
-  medias: shot("studio/medias.webp", 1200, 750, "Studio web : médiathèque des images et audios", "Web studio: image and audio library"),
-  statistiques: shot("studio/statistiques.webp", 1200, 750, "Studio web : statistiques de lecture (données d'exemple)", "Web studio: reading statistics (sample data)"),
-  relecture: shot("studio/relecture.webp", 1200, 492, "Studio web : une méditation prête à être envoyée en relecture", "Web studio: a meditation ready to be sent for review"),
-  // Recadrages.
-  etapes: shot("details/etapes.webp", 900, 431, "En haut de chaque étape, l'avancement du rendez-vous et une seule consigne", "At the top of each step, the progress of the meditation and a single instruction"),
-  livre: shot("details/livre.webp", 900, 600, "Carte « Termine ta méditation dans RDV The Book »", "“Termine ta méditation dans RDV The Book” card"),
-  ligue: shot("details/ligue.webp", 900, 431, "La Ligue locale et son bouton WhatsApp, en tête de la communauté", "The local League and its WhatsApp button, at the top of the community"),
-  logo: shot("details/logo.webp", 420, 300, "Logo RDV The App", "RDV The App logo"),
+  heroTrio: shot("mockups/hero-trio.webp", 2400, 1819, "Trois iPhone : l'écran Médite, l'écran Aujourd'hui au centre et le Journal de RDV The App", "Three iPhones: the Meditate screen, the Today screen in the centre and the RDV The App Journal"),
+  etapes4: shot("mockups/etapes-4.webp", 2400, 1292, "Les 4 étapes du rendez-vous sur quatre iPhone : Fais une pause, Lis ta Bible, Médite, Vis-le", "The 4 steps of the meditation on four iPhones: Pause, Read your Bible, Meditate, Live it"),
+  autour4: shot("mockups/autour-4.webp", 2400, 1292, "Autour de la méditation : écran de fin, Journal, Archives et Communauté", "Around the meditation: end screen, Journal, Archive and Community"),
+  combo: shot("mockups/combo-studio-app.webp", 2400, 1612, "Le studio de rédaction sur un MacBook, à côté de l'app sur un iPhone", "The editorial studio on a MacBook, next to the app on an iPhone"),
+  pause: iphone("pause", "Écran Fais une pause de RDV The App : une prière pour commencer et des chants à écouter", "RDV The App Pause screen: an opening prayer and songs to listen to"),
+  bible: iphone("bible", "Écran Lis ta Bible de RDV The App : le passage de Colossiens à lire ou à écouter", "RDV The App Read your Bible screen: the Colossians passage to read or listen to"),
+  medite: iphone("medite", "Écran Médite de RDV The App : questions d'observation sur Colossiens 1.24", "RDV The App Meditate screen: observation questions on Colossians 1.24"),
+  visle: iphone("visle", "Écran Vis-le de RDV The App : deux défis du jour et une prière", "RDV The App Live it screen: two challenges for the day and a prayer"),
+  macEditeur: mac("editeur", "Studio web sur MacBook : l'éditeur en 4 étapes avec aperçu en direct sur un téléphone", "Web studio on a MacBook: the 4-step editor with a live phone preview"),
+  macAccueil: mac("accueil", "Studio web sur MacBook : la page d'accueil de l'équipe de rédaction", "Web studio on a MacBook: the editorial team's home page"),
+  macCommunaute: mac("communaute", "Studio web sur MacBook : la modération du mur d'encouragement", "Web studio on a MacBook: moderating the encouragement wall"),
+  // Photos d'ambiance (issues du projet RDV The App).
+  jeunes: shot("photos/jeunes-bible.webp", 768, 1376, "Trois jeunes assis dehors, une Bible ouverte entre les mains", "Three young people sitting outside, an open Bible in their hands"),
+  aube: shot("photos/lever-de-soleil.webp", 1600, 1066, "Lever de soleil sur la savane, un acacia à contre-jour", "Sunrise over the savannah, an acacia against the light"),
+  book: shot("photos/rdv-the-book.webp", 289, 420, "Couverture de RDV The Book", "RDV The Book cover"),
+  // Recadrages de composants (pour la section Identité).
+  compEtapes: shot("details/etapes.webp", 900, 431, "Composant : l'avancement en 4 étapes en haut de chaque écran", "Component: the 4-step progress at the top of each screen"),
+  compLivre: shot("details/livre.webp", 900, 600, "Composant : la carte « Termine ta méditation dans RDV The Book »", "Component: the “Termine ta méditation dans RDV The Book” card"),
+  compLigue: shot("details/ligue.webp", 900, 431, "Composant : la carte de la Ligue locale avec son bouton WhatsApp", "Component: the local League card with its WhatsApp button"),
 };
+export type ShotKey = keyof typeof shots;
 
 export const video = {
-  src: `${IMG}/video/rdv-the-app-presentation.mp4`,
-  poster: `${IMG}/video/poster.webp`,
-  width: 720,
-  height: 1280,
+  src: `${BASE}/video/rdv-the-app-presentation.mp4`,
+  poster: `${BASE}/video/poster.webp`,
+  frame: { src: `${BASE}/mockups/iphone-cadre-video.webp`, width: 1350, height: 2760 },
+  // Zone de l'écran dans la coque (en % de la coque), d'après iphone-cadre-video.json.
+  screen: { left: 5.33, top: 2.5, width: 89.33, height: 95 },
 };
+
+export const ogImage = { src: `${BASE}/og.jpg`, width: 1200, height: 630 };
 
 const fr = {
   meta: {
     title: "RDV The App — Étude de cas",
     description:
-      "De la vision au prototype codé : comment j'ai porté, conçu et développé RDV The App et son studio de rédaction pour la Ligue pour la Lecture de la Bible.",
+      "Un rendez-vous quotidien avec Dieu, repensé pour la jeunesse francophone : comment j'ai porté, conçu et prototypé RDV The App et son studio de rédaction pour la Ligue pour la Lecture de la Bible.",
   },
+  progress: "Progression de la lecture",
   back: "← Toutes les réalisations",
-  kicker: "Étude de cas · Application mobile & plateforme web",
-  title: "RDV The App",
-  lead: "De la vision au prototype codé : repenser le rendez-vous quotidien des jeunes avec la Bible.",
-  tryCta: "Essayer le prototype",
-  facts: [
-    { label: "Client", value: "Ligue pour la Lecture de la Bible (Scripture Union)" },
-    { label: "Mon rôle", value: "Porteur du projet, design, front-end" },
-    { label: "Supports", value: "App mobile + studio web" },
-    { label: "Statut", value: "Prototype" },
-  ],
+  demo: "Données et visuels de démonstration",
 
-  challenge: {
-    label: "Le défi",
+  hero: {
+    kicker: "Étude de cas · Ligue pour la Lecture de la Bible",
+    name: "RDV The App",
+    title: "Un rendez-vous quotidien avec Dieu, repensé pour la jeunesse francophone.",
+    lead: "Une application et un studio de rédaction pour vivre chaque matin, en 20 minutes environ, la méditation de RDV The Book, avec des jeunes de 14 pays.",
+    cta: "Essayer le prototype",
+    facts: [
+      { label: "Mon rôle", value: "Design, prototypage et front-end : Manu KIKI" },
+      { label: "Développement", value: "À venir" },
+      { label: "Année", value: "2026" },
+      { label: "Statut", value: "Prototype" },
+    ],
+  },
+
+  context: {
+    label: "Contexte et enjeu",
     title: "Un guide aimé, un public qui a changé.",
     paragraphs: [
       "Depuis toujours, RDV The Book accompagne les jeunes dans leur lecture quotidienne de la Bible.",
@@ -84,130 +97,141 @@ const fr = {
       { value: "20", unit: "min", label: "chaque matin, à son rythme" },
       { value: "4", unit: "étapes", label: "la méthode du livre" },
       { value: "14", unit: "pays", label: "une app commune" },
+      { value: "365", unit: "jours", label: "de méditations préparées dans le studio" },
     ],
   },
 
-  roles: {
-    label: "Mon rôle",
-    title: "Trois casquettes, un seul projet.",
+  steps: {
+    label: "Le rendez-vous en 4 étapes",
+    title: "Un écran par étape, une seule chose à faire.",
+    intro: "Environ 20 minutes chaque matin. Chacun va à son rythme.",
     items: [
-      {
-        icon: "product",
-        title: "Produit",
-        text: "J'ai cadré la vision, défini le périmètre, chiffré la construction et l'hébergement, et découpé le projet en phases.",
-        extraLabel: "Livrables",
-        extra: ["Document de vision", "Document technique et budget"],
-      },
-      {
-        icon: "design",
-        title: "Design",
-        text: "J'ai conçu le parcours, les écrans de l'app et du studio, et l'identité visuelle.",
-        extraLabel: "",
-        extra: [],
-      },
-      {
-        icon: "code",
-        title: "Code",
-        text: "J'ai développé moi-même le prototype de l'app et le studio de rédaction.",
-        extraLabel: "Outils",
-        extra: ["Figma", "Next.js", "React", "TypeScript", "Tailwind CSS"],
-      },
-    ],
-  },
-
-  decisions: {
-    label: "Décisions clés",
-    title: "Quatre choix qui ont façonné l'app.",
-    why: "Pourquoi",
-    items: [
-      {
-        title: "Un écran, une action",
-        text: "Pour que le jeune avance pas à pas, sans se perdre, dans un temps réaliste d'environ 20 minutes.",
-        shot: "etapes",
-      },
-      {
-        title: "Le livre reste au centre",
-        text: "L'app renvoie au commentaire du jour dans RDV The Book ; les réponses s'écrivent dans l'app.",
-        shot: "livre",
-      },
-      {
-        title: "Pensé pour les petites connexions",
-        text: "Prévu pour un chargement léger et une méditation du jour consultable hors ligne.",
-        shot: "",
-      },
-      {
-        title: "Chaque jeune relié à sa Ligue",
-        text: "Une communauté par pays, un lien direct vers la Ligue nationale et une modération locale.",
-        shot: "ligue",
-      },
-    ],
-  },
-
-  journey: {
-    label: "Le parcours",
-    title: "Le rendez-vous, vécu de l'intérieur.",
-    intro: "Environ 20 minutes chaque matin, en 4 étapes. Chacun va à son rythme.",
-    steps: [
       { title: "Fais une pause", text: "Une prière pour commencer, et des chants à écouter avec leurs paroles.", shot: "pause" },
       { title: "Lis ta Bible", text: "Le passage du jour à lire ou à écouter, en plusieurs versions. On peut surligner un verset.", shot: "bible" },
       { title: "Médite", text: "Les questions du jour, le renvoi au commentaire dans RDV The Book, et une réponse écrite ou vocale.", shot: "medite" },
       { title: "Vis-le", text: "Deux défis concrets, une prière, et le verset du jour à partager en story ou sur WhatsApp.", shot: "visle" },
     ],
-    aroundTitle: "Autour du rendez-vous",
-    around: [
-      { title: "Fin du rendez-vous", text: "La série de jours et les défis à vivre.", shot: "partager" },
-      { title: "Journal", text: "Réflexions, notes vocales, versets surlignés.", shot: "journal" },
-      { title: "Archives", text: "Les méditations passées, les jours à rattraper.", shot: "archives" },
-      { title: "Communauté", text: "La Ligue du pays et le mur d'encouragement.", shot: "communaute" },
+  },
+
+  verse: {
+    text: "« Je me réjouis maintenant dans mes souffrances pour vous. »",
+    ref: "Colossiens 1.24 — le verset du jour, tel qu'il s'affiche dans l'app",
+  },
+
+  decisions: {
+    label: "Mes décisions",
+    title: "Ce que j'ai choisi, et ce que j'ai écarté.",
+    problem: "Le problème",
+    kept: "Option retenue",
+    dropped: "Option écartée",
+    items: [
+      {
+        title: "Un parcours en 4 étapes",
+        problem: "Sur un petit écran, une longue page de lecture fait perdre le fil, surtout le matin.",
+        kept: "Un écran par étape, avec l'avancement visible en haut et une seule action principale.",
+        dropped: "Une page unique qui défile : tout est là, mais on ne sait plus où l'on en est.",
+      },
+      {
+        title: "Le livre reste au centre",
+        problem: "L'app ne devait pas remplacer RDV The Book, que la Ligue veut garder au cœur du rendez-vous.",
+        kept: "L'app renvoie au commentaire du jour dans le livre ; les réponses s'écrivent dans l'app.",
+        dropped: "Tout mettre dans l'app : plus simple, mais le livre devenait inutile.",
+      },
+      {
+        title: "Une communauté par pays",
+        problem: "Un seul fil pour 14 pays serait trop large, et difficile à modérer localement.",
+        kept: "Un mur par pays, un lien WhatsApp vers la Ligue nationale et une modération locale.",
+        dropped: "Un fil commun à tous les pays.",
+      },
     ],
-    examples: "Les prénoms, messages et compteurs visibles sur les écrans sont des exemples.",
+  },
+
+  around: {
+    label: "Autour de la méditation",
+    title: "Ce qui fait revenir le lendemain.",
+    items: [
+      "La fin du rendez-vous célèbre la série de jours et rappelle les défis à vivre.",
+      "Le journal garde les réflexions, les notes vocales et les versets surlignés.",
+      "Les archives permettent de rattraper un jour manqué.",
+      "La communauté relie les jeunes d'un même pays à leur Ligue.",
+    ],
+  },
+
+  video: {
+    label: "La vidéo de présentation",
+    title: "Le rendez-vous en mouvement.",
+    caption: "Vidéo verticale de présentation, pensée pour être partagée sur les réseaux.",
+    play: "Lire",
+    pause: "Pause",
+    soundOn: "Activer le son",
+    soundOff: "Couper le son",
+    fallback: "Votre navigateur ne peut pas lire cette vidéo.",
   },
 
   studio: {
-    label: "Le studio web",
+    label: "Le studio",
     title: "Derrière l'app, un studio pour préparer toute l'année.",
-    intro: "Le calendrier des 365 jours montre ce qui est publié, programmé, à relire ou encore à écrire.",
-    columns: [
-      { title: "Écrire en voyant le résultat", text: "L'éditeur suit les 4 étapes du rendez-vous, avec un aperçu en direct sur un téléphone.", shot: "editeur" },
-      { title: "Les Ligues nationales", text: "Chaque Ligue modère le mur de son pays et renseigne son lien WhatsApp.", shot: "moderation" },
+    intro: "Le calendrier des 365 jours montre ce qui est publié, programmé, à relire ou encore à écrire. L'éditeur suit les 4 étapes du rendez-vous, avec un aperçu en direct sur un téléphone.",
+    items: [
+      { title: "Écrire en voyant le résultat", text: "L'éditeur en 4 étapes et son aperçu en direct.", shot: "macEditeur" },
+      { title: "L'espace de l'équipe", text: "Ce qui attend l'équipe de rédaction chaque jour.", shot: "macAccueil" },
+      { title: "Les Ligues nationales", text: "La modération du mur d'encouragement de chaque pays.", shot: "macCommunaute" },
     ],
-    thumbs: [
-      { title: "Cantiques", shot: "cantiques" },
-      { title: "Médiathèque", shot: "medias" },
-      { title: "Statistiques", shot: "statistiques" },
-      { title: "Relecture & publication", shot: "relecture" },
-    ],
-    examples: "Les compteurs du studio sont des données d'exemple.",
-  },
-
-  timeline: {
-    label: "Le parcours du projet",
-    title: "De l'idée à la vidéo de présentation.",
-    milestones: ["Cadrage", "Maquettes", "Prototype codé", "Studio de rédaction", "Document technique & budget", "Vidéo de présentation"],
-    videoTitle: "La vidéo de présentation",
-    videoText: "Un format vertical, pensé pour être partagé sur les réseaux.",
-    play: "Lire la vidéo de présentation",
-    videoFallback: "Votre navigateur ne peut pas lire cette vidéo.",
   },
 
   identity: {
-    label: "Identité",
-    text: "Un ton chaleureux, jeune et recueilli : des couleurs nettes pour les actions, et une typographie qui distingue la Parole du reste du texte.",
+    label: "Identité et système",
+    title: "Chaleureux, jeune et recueilli.",
+    text: "Des couleurs nettes pour les actions, des photos de lever de soleil, et une typographie qui distingue la Parole du reste du texte.",
+    colorsLabel: "Couleurs",
     colors: [
-      { name: "Bleu", hex: "#0168FF" },
-      { name: "Marine", hex: "#001530" },
-      { name: "Turquoise", hex: "#09B4AC" },
-      { name: "Série", hex: "#FF8A00" },
-      { name: "Défi", hex: "#047857" },
+      { name: "Bleu", role: "Actions", hex: "#0168FF" },
+      { name: "Marine", role: "Fonds sombres", hex: "#001530" },
+      { name: "Turquoise", role: "Progression", hex: "#09B4AC" },
+      { name: "Série", role: "Jours d'affilée", hex: "#FF8A00" },
+      { name: "Défi", role: "Défis relevés", hex: "#047857" },
     ],
-    typeLabel: "interface et textes",
-    verse: "« Je me réjouis maintenant dans mes souffrances pour vous. »",
-    verseRef: "Colossiens 1.24 — versets en serif italique",
+    typeLabel: "Typographie",
+    typeSans: "Interface et textes",
+    typeSerif: "Les versets, en serif italique",
+    componentsLabel: "Composants",
+    components: [
+      { title: "Avancement en 4 étapes", shot: "compEtapes" },
+      { title: "Carte RDV The Book", shot: "compLivre" },
+      { title: "Carte de la Ligue locale", shot: "compLigue" },
+    ],
+  },
+
+  process: {
+    label: "Le parcours du projet",
+    title: "De l'idée à la vidéo de présentation.",
+    // date : à compléter (ex. « Sept. 2026 ») ; laissée vide, elle ne s'affiche pas.
+    milestones: [
+      { title: "Cadrage", text: "Vision, périmètre et public.", date: "" },
+      { title: "Maquettes", text: "Parcours et écrans de l'app.", date: "" },
+      { title: "Prototype codé", text: "L'app cliquable, écran par écran.", date: "" },
+      { title: "Studio de rédaction", text: "Calendrier, éditeur, modération.", date: "" },
+      { title: "Document technique & budget", text: "Stack, hébergement, phases.", date: "" },
+      { title: "Vidéo de présentation", text: "Format vertical pour les réseaux.", date: "" },
+    ],
   },
 
   next: {
-    title: "Et maintenant ?",
-    text: "Les interfaces sont réelles et cliquables. Prochaine étape : construire le serveur, puis publier l'application sur l'App Store et Google Play.",
+    label: "Résultats et prochaines étapes",
+    title: "Un prototype complet, pas encore une app publiée.",
+    doneLabel: "Ce qui est fait",
+    done: [
+      "Le parcours mobile complet, réel et cliquable",
+      "Le studio de rédaction et l'espace des Ligues",
+      "Le document de vision, le document technique et le budget",
+      "La vidéo de présentation",
+    ],
+    todoLabel: "Ce qui reste",
+    todo: [
+      "Construire le serveur",
+      "Tester le prototype avec des jeunes et les Ligues",
+      "Publier l'application sur l'App Store et Google Play",
+    ],
     status: "Prototype — publication sur l'App Store et Google Play à venir",
     learnedLabel: "Ce que ce projet m'a appris",
     learned: "Porter un projet de bout en bout m'a appris à décider tôt, à écrire avant de dessiner, et à tester vite avec un vrai prototype.",
@@ -222,22 +246,28 @@ const en: RdvDict = {
   meta: {
     title: "RDV The App — Case study",
     description:
-      "From vision to coded prototype: how I led, designed and built RDV The App and its editorial studio for Scripture Union.",
+      "A daily time with God, redesigned for French-speaking young people: how I led, designed and prototyped RDV The App and its editorial studio for Scripture Union.",
   },
+  progress: "Reading progress",
   back: "← All work",
-  kicker: "Case study · Mobile app & web platform",
-  title: "RDV The App",
-  lead: "From vision to coded prototype: rethinking young people's daily time with the Bible.",
-  tryCta: "Try the prototype",
-  facts: [
-    { label: "Client", value: "Scripture Union (Ligue pour la Lecture de la Bible)" },
-    { label: "My role", value: "Project lead, design, front-end" },
-    { label: "Platforms", value: "Mobile app + web studio" },
-    { label: "Status", value: "Prototype" },
-  ],
+  demo: "Demo data and visuals",
 
-  challenge: {
-    label: "The challenge",
+  hero: {
+    kicker: "Case study · Scripture Union",
+    name: "RDV The App",
+    title: "A daily time with God, redesigned for French-speaking young people.",
+    lead: "An app and an editorial studio to live the RDV The Book meditation every morning, in about 20 minutes, with young people from 14 countries.",
+    cta: "Try the prototype",
+    facts: [
+      { label: "My role", value: "Design, prototyping and front-end: Manu KIKI" },
+      { label: "Development", value: "To come" },
+      { label: "Year", value: "2026" },
+      { label: "Status", value: "Prototype" },
+    ],
+  },
+
+  context: {
+    label: "Context and challenge",
     title: "A much-loved guide, an audience that has changed.",
     paragraphs: [
       "For years, RDV The Book has guided young people through their daily Bible reading.",
@@ -247,114 +277,140 @@ const en: RdvDict = {
       { value: "20", unit: "min", label: "every morning, at your own pace" },
       { value: "4", unit: "steps", label: "the book's method" },
       { value: "14", unit: "countries", label: "one shared app" },
+      { value: "365", unit: "days", label: "of meditations prepared in the studio" },
     ],
   },
 
-  roles: {
-    label: "My role",
-    title: "Three hats, one project.",
+  steps: {
+    label: "The meditation in 4 steps",
+    title: "One screen per step, one thing to do.",
+    intro: "About 20 minutes every morning. Everyone goes at their own pace.",
     items: [
-      {
-        icon: "product",
-        title: "Product",
-        text: "I shaped the vision, defined the scope, estimated the build and hosting costs, and split the project into phases.",
-        extraLabel: "Deliverables",
-        extra: ["Vision document", "Technical document and budget"],
-      },
-      {
-        icon: "design",
-        title: "Design",
-        text: "I designed the user journey, the app and studio screens, and the visual identity.",
-        extraLabel: "",
-        extra: [],
-      },
-      {
-        icon: "code",
-        title: "Code",
-        text: "I built the app prototype and the editorial studio myself.",
-        extraLabel: "Tools",
-        extra: ["Figma", "Next.js", "React", "TypeScript", "Tailwind CSS"],
-      },
-    ],
-  },
-
-  decisions: {
-    label: "Key decisions",
-    title: "Four choices that shaped the app.",
-    why: "Why",
-    items: [
-      { title: "One screen, one action", text: "So young people move forward step by step, without getting lost, in a realistic time of about 20 minutes.", shot: "etapes" },
-      { title: "The book stays at the centre", text: "The app points to the day's commentary in RDV The Book; answers are written in the app.", shot: "livre" },
-      { title: "Built for weak connections", text: "Planned for light loading and a daily meditation available offline.", shot: "" },
-      { title: "Every young person linked to their League", text: "One community per country, a direct link to the national League, and local moderation.", shot: "ligue" },
-    ],
-  },
-
-  journey: {
-    label: "The journey",
-    title: "The daily meditation, from the inside.",
-    intro: "About 20 minutes every morning, in 4 steps. Everyone goes at their own pace.",
-    steps: [
       { title: "Pause", text: "An opening prayer, and songs to listen to with their lyrics.", shot: "pause" },
       { title: "Read your Bible", text: "The day's passage to read or listen to, in several versions. You can highlight a verse.", shot: "bible" },
       { title: "Meditate", text: "The day's questions, the link to the commentary in RDV The Book, and a written or voice answer.", shot: "medite" },
       { title: "Live it", text: "Two concrete challenges, a prayer, and the verse of the day to share as a story or on WhatsApp.", shot: "visle" },
     ],
-    aroundTitle: "Around the meditation",
-    around: [
-      { title: "End of the meditation", text: "The day streak and the challenges to live.", shot: "partager" },
-      { title: "Journal", text: "Reflections, voice notes, highlighted verses.", shot: "journal" },
-      { title: "Archive", text: "Past meditations, days to catch up on.", shot: "archives" },
-      { title: "Community", text: "The country's League and the encouragement wall.", shot: "communaute" },
+  },
+
+  verse: {
+    text: "« Je me réjouis maintenant dans mes souffrances pour vous. »",
+    ref: "Colossians 1.24 — the verse of the day, as shown in the app",
+  },
+
+  decisions: {
+    label: "My decisions",
+    title: "What I chose, and what I set aside.",
+    problem: "The problem",
+    kept: "Chosen",
+    dropped: "Set aside",
+    items: [
+      {
+        title: "A 4-step journey",
+        problem: "On a small screen, one long reading page makes you lose track, especially in the morning.",
+        kept: "One screen per step, with visible progress at the top and a single main action.",
+        dropped: "One scrolling page: everything is there, but you no longer know where you are.",
+      },
+      {
+        title: "The book stays at the centre",
+        problem: "The app was not meant to replace RDV The Book, which Scripture Union wants at the heart of the meditation.",
+        kept: "The app points to the day's commentary in the book; answers are written in the app.",
+        dropped: "Putting everything in the app: simpler, but it made the book pointless.",
+      },
+      {
+        title: "One community per country",
+        problem: "A single feed for 14 countries would be too broad, and hard to moderate locally.",
+        kept: "One wall per country, a WhatsApp link to the national League, and local moderation.",
+        dropped: "One feed shared by every country.",
+      },
     ],
-    examples: "Names, messages and counters shown on the screens are examples.",
+  },
+
+  around: {
+    label: "Around the meditation",
+    title: "What brings people back the next day.",
+    items: [
+      "The end of the meditation celebrates the day streak and recalls the challenges to live.",
+      "The journal keeps reflections, voice notes and highlighted verses.",
+      "The archive lets you catch up on a missed day.",
+      "The community connects young people from the same country to their League.",
+    ],
+  },
+
+  video: {
+    label: "The presentation video",
+    title: "The meditation in motion.",
+    caption: "Vertical presentation video, made to be shared on social media.",
+    play: "Play",
+    pause: "Pause",
+    soundOn: "Turn sound on",
+    soundOff: "Mute",
+    fallback: "Your browser cannot play this video.",
   },
 
   studio: {
-    label: "The web studio",
+    label: "The studio",
     title: "Behind the app, a studio to prepare the whole year.",
-    intro: "The 365-day calendar shows what is published, scheduled, to review or still to write.",
-    columns: [
-      { title: "Write while seeing the result", text: "The editor follows the 4 steps of the meditation, with a live preview on a phone.", shot: "editeur" },
-      { title: "National Leagues", text: "Each League moderates its country's wall and sets its WhatsApp link.", shot: "moderation" },
+    intro: "The 365-day calendar shows what is published, scheduled, to review or still to write. The editor follows the 4 steps of the meditation, with a live preview on a phone.",
+    items: [
+      { title: "Write while seeing the result", text: "The 4-step editor and its live preview.", shot: "macEditeur" },
+      { title: "The team's space", text: "What awaits the editorial team each day.", shot: "macAccueil" },
+      { title: "National Leagues", text: "Moderating each country's encouragement wall.", shot: "macCommunaute" },
     ],
-    thumbs: [
-      { title: "Hymns", shot: "cantiques" },
-      { title: "Media library", shot: "medias" },
-      { title: "Statistics", shot: "statistiques" },
-      { title: "Review & publishing", shot: "relecture" },
-    ],
-    examples: "Studio counters are sample data.",
-  },
-
-  timeline: {
-    label: "Project timeline",
-    title: "From the idea to the presentation video.",
-    milestones: ["Framing", "Mockups", "Coded prototype", "Editorial studio", "Technical document & budget", "Presentation video"],
-    videoTitle: "The presentation video",
-    videoText: "A vertical format, made to be shared on social media.",
-    play: "Play the presentation video",
-    videoFallback: "Your browser cannot play this video.",
   },
 
   identity: {
-    label: "Identity",
-    text: "A warm, young and prayerful tone: clear colours for actions, and typography that sets Scripture apart from the rest of the text.",
+    label: "Identity and system",
+    title: "Warm, young and prayerful.",
+    text: "Clear colours for actions, sunrise photos, and typography that sets Scripture apart from the rest of the text.",
+    colorsLabel: "Colours",
     colors: [
-      { name: "Blue", hex: "#0168FF" },
-      { name: "Navy", hex: "#001530" },
-      { name: "Turquoise", hex: "#09B4AC" },
-      { name: "Streak", hex: "#FF8A00" },
-      { name: "Challenge", hex: "#047857" },
+      { name: "Blue", role: "Actions", hex: "#0168FF" },
+      { name: "Navy", role: "Dark backgrounds", hex: "#001530" },
+      { name: "Turquoise", role: "Progress", hex: "#09B4AC" },
+      { name: "Streak", role: "Days in a row", hex: "#FF8A00" },
+      { name: "Challenge", role: "Challenges met", hex: "#047857" },
     ],
-    typeLabel: "interface and text",
-    verse: "« Je me réjouis maintenant dans mes souffrances pour vous. »",
-    verseRef: "Colossians 1.24 — verses in italic serif",
+    typeLabel: "Typography",
+    typeSans: "Interface and text",
+    typeSerif: "Verses, in italic serif",
+    componentsLabel: "Components",
+    components: [
+      { title: "4-step progress", shot: "compEtapes" },
+      { title: "RDV The Book card", shot: "compLivre" },
+      { title: "Local League card", shot: "compLigue" },
+    ],
+  },
+
+  process: {
+    label: "Project timeline",
+    title: "From the idea to the presentation video.",
+    milestones: [
+      { title: "Framing", text: "Vision, scope and audience.", date: "" },
+      { title: "Mockups", text: "Journey and app screens.", date: "" },
+      { title: "Coded prototype", text: "The clickable app, screen by screen.", date: "" },
+      { title: "Editorial studio", text: "Calendar, editor, moderation.", date: "" },
+      { title: "Technical document & budget", text: "Stack, hosting, phases.", date: "" },
+      { title: "Presentation video", text: "Vertical format for social media.", date: "" },
+    ],
   },
 
   next: {
-    title: "What's next?",
-    text: "The interfaces are real and clickable. Next step: build the server, then publish the app on the App Store and Google Play.",
+    label: "Results and next steps",
+    title: "A complete prototype, not yet a published app.",
+    doneLabel: "Done",
+    done: [
+      "The complete mobile journey, real and clickable",
+      "The editorial studio and the Leagues' space",
+      "The vision document, the technical document and the budget",
+      "The presentation video",
+    ],
+    todoLabel: "Still to do",
+    todo: [
+      "Build the server",
+      "Test the prototype with young people and the Leagues",
+      "Publish the app on the App Store and Google Play",
+    ],
     status: "Prototype — App Store and Google Play release to come",
     learnedLabel: "What this project taught me",
     learned: "Leading a project end to end taught me to decide early, to write before designing, and to test quickly with a real prototype.",
@@ -364,4 +420,3 @@ const en: RdvDict = {
 };
 
 export const rdvDict: Record<Locale, RdvDict> = { fr, en };
-export type ShotKey = keyof typeof shots;
