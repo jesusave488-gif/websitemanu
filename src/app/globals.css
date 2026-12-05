@@ -178,6 +178,10 @@ h2.title { font-size: var(--t-h2); font-weight: 400; letter-spacing: -.025em; li
 .cap { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1rem; padding-top: 1rem; }
 .work .cap { display: block; }
 .work .cap .cat { margin-top: .125rem; }
+.case-link { display: block; }
+.case-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: var(--r); }
+.cap .more { display: inline-block; margin-top: .75rem; font-size: .875rem; font-weight: 500; color: var(--ink); transition: transform .4s var(--ease); }
+.case-link:hover .more { transform: translateX(4px); }
 .cap .res { margin-top: .625rem; padding-top: .625rem; border-top: 1px solid var(--line); font-size: .9375rem; color: var(--steel); }
 .head .sub { margin-top: .75rem; max-width: 36rem; color: var(--muted); }
 .work .clients { margin-top: clamp(3.5rem, 6vw, 5rem); }

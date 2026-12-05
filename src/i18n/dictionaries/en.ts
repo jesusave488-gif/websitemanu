@@ -42,6 +42,7 @@ const en: Dictionary = {
     subtitle: "A selection of collaborations with startups, NGOs and international organisations.",
     clients: "Trusted by",
     coverAlt: "Project visual",
+    caseStudy: "See the case study",
   },
   services: {
     label: "Services",

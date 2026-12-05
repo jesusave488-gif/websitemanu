@@ -17,11 +17,21 @@ export type Realisation = {
   result: Localized;
   /** Chemin de l'image depuis public/. */
   cover: string;
+  /** Facultatif : page d'étude de cas, sans la langue (ex. "projets/rdv-the-app"). La carte devient un lien. */
+  href?: string;
 };
 
 const cover = (slug: string) => `/images/projects/${slug}/cover.webp`;
 
 export const realisations: Realisation[] = [
+  {
+    slug: "rdv-the-app",
+    name: "RDV The App",
+    type: { fr: "Application mobile & plateforme web", en: "Mobile app & web platform" },
+    result: { fr: "Prototype codé, de la vision au studio de rédaction", en: "Coded prototype, from vision to editorial studio" },
+    cover: cover("rdv-the-app"),
+    href: "projets/rdv-the-app",
+  },
   {
     slug: "zeyhii",
     name: "Zeyhii",

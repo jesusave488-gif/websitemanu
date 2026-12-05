@@ -44,6 +44,7 @@ const fr = {
     subtitle: "Une sélection de collaborations avec des startups, des ONG et des organisations internationales.",
     clients: "Ils m'ont fait confiance",
     coverAlt: "Visuel du projet",
+    caseStudy: "Voir l'étude de cas",
   },
   services: {
     label: "Services",

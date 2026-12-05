@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import Image from "next/image";
+import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n";
 import type { Realisation } from "@/content/realisations";
@@ -30,8 +31,9 @@ export default function Realisations({ items, clients, locale, dict }: Realisati
       </div>
 
       <ul className="grid">
-        {items.map((item, i) => (
-          <li key={item.slug} className={`case rv${i % 2 ? " d1" : ""}`}>
+        {items.map((item, i) => {
+          const content = (
+            <>
             <div className="img">
               {hasFile(item.cover) ? (
                 <Image
@@ -51,9 +53,22 @@ export default function Realisations({ items, clients, locale, dict }: Realisati
               <h3 className="name">{item.name}</h3>
               <p className="cat">{item.type[locale]}</p>
               <p className="res">{item.result[locale]}</p>
+              {item.href ? <span className="more">{dict.caseStudy} →</span> : null}
             </div>
-          </li>
-        ))}
+            </>
+          );
+          return (
+            <li key={item.slug} className={`case rv${i % 2 ? " d1" : ""}`}>
+              {item.href ? (
+                <Link className="case-link" href={`/${locale}/${item.href}`}>
+                  {content}
+                </Link>
+              ) : (
+                content
+              )}
+            </li>
+          );
+        })}
       </ul>
 
       <div className="clients rv">
