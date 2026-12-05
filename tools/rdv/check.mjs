@@ -44,7 +44,9 @@ for (const width of (process.env.WIDTHS ?? "390,768,1440").split(",").map(Number
     html.style.overflowX = ""; document.body.style.overflowX = "";
     return { vw, sw, wide };
   });
-  await page.screenshot({ path: `${OUT}/page-${width}.png`, fullPage: true });
+  // Au-delà de ~16 000 px, la capture pleine page échoue ou se répète : voir slices.mjs.
+  const tall = await page.evaluate(() => document.body.scrollHeight);
+  if (tall < 16000) await page.screenshot({ path: `${OUT}/page-${width}.png`, fullPage: true });
   console.log(`${width}px  contenu=${overflow.sw}/${overflow.vw}  ${overflow.wide.join(" | ") || "aucun débordement"}  erreurs=${errors.length ? errors.join(" ; ") : 0}`);
   await ctx.close();
 }

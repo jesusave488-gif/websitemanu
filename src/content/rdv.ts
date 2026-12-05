@@ -49,6 +49,8 @@ export const shots = {
   macCommunaute: mac("communaute", "Studio web sur MacBook : la modération du mur d'encouragement", "Web studio on a MacBook: moderating the encouragement wall"),
   // Photos d'ambiance (issues du projet RDV The App).
   jeunes: shot("photos/jeunes-bible.webp", 768, 1376, "Trois jeunes assis dehors, une Bible ouverte entre les mains", "Three young people sitting outside, an open Bible in their hands"),
+  // TODO photo verset : remplacer par une image plus intime (Bible ouverte à la lumière du matin,
+  // ou jeune de dos face au lever du soleil). Manu fournira l'image ; garder le même nom de clé.
   aube: shot("photos/lever-de-soleil.webp", 1600, 1066, "Lever de soleil sur la savane, un acacia à contre-jour", "Sunrise over the savannah, an acacia against the light"),
   book: shot("photos/rdv-the-book.webp", 289, 420, "Couverture de RDV The Book", "RDV The Book cover"),
   // Recadrages de composants (pour la section Identité).
@@ -178,9 +180,9 @@ const fr = {
     title: "Derrière l'app, un studio pour préparer toute l'année.",
     intro: "Le calendrier des 365 jours montre ce qui est publié, programmé, à relire ou encore à écrire. L'éditeur suit les 4 étapes du rendez-vous, avec un aperçu en direct sur un téléphone.",
     items: [
-      { title: "Écrire en voyant le résultat", text: "L'éditeur en 4 étapes et son aperçu en direct.", shot: "macEditeur" },
-      { title: "L'espace de l'équipe", text: "Ce qui attend l'équipe de rédaction chaque jour.", shot: "macAccueil" },
-      { title: "Les Ligues nationales", text: "La modération du mur d'encouragement de chaque pays.", shot: "macCommunaute" },
+      { tab: "Éditeur", title: "Écrire en voyant le résultat", text: "L'éditeur en 4 étapes et son aperçu en direct.", shot: "macEditeur" },
+      { tab: "Espace de l'équipe", title: "L'espace de l'équipe", text: "Ce qui attend l'équipe de rédaction chaque jour.", shot: "macAccueil" },
+      { tab: "Ligues", title: "Les Ligues nationales", text: "La modération du mur d'encouragement de chaque pays.", shot: "macCommunaute" },
     ],
   },
 
@@ -358,9 +360,9 @@ const en: RdvDict = {
     title: "Behind the app, a studio to prepare the whole year.",
     intro: "The 365-day calendar shows what is published, scheduled, to review or still to write. The editor follows the 4 steps of the meditation, with a live preview on a phone.",
     items: [
-      { title: "Write while seeing the result", text: "The 4-step editor and its live preview.", shot: "macEditeur" },
-      { title: "The team's space", text: "What awaits the editorial team each day.", shot: "macAccueil" },
-      { title: "National Leagues", text: "Moderating each country's encouragement wall.", shot: "macCommunaute" },
+      { tab: "Editor", title: "Write while seeing the result", text: "The 4-step editor and its live preview.", shot: "macEditeur" },
+      { tab: "Team space", title: "The team's space", text: "What awaits the editorial team each day.", shot: "macAccueil" },
+      { tab: "Leagues", title: "National Leagues", text: "Moderating each country's encouragement wall.", shot: "macCommunaute" },
     ],
   },
 

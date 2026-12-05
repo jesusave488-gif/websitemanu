@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config";
 import { PROTOTYPE_URL, rdvDict, shots, video, type ShotKey } from "@/content/rdv";
 import { LivePhone, Mockup } from "./Mockups";
 import StickySteps from "./StickySteps";
+import StudioTabs from "./StudioTabs";
 import VideoPlayer from "./VideoPlayer";
 import ReadingProgress from "./ReadingProgress";
 import s from "./rdv.module.css";
@@ -195,15 +196,10 @@ export default function RdvCaseStudy({ locale }: { locale: Locale }) {
           <figure className={`${s.wideVisual} rv`}>
             <Mockup shot={shots.combo} locale={locale} sizes="(max-width: 1280px) 96vw, 1240px" />
           </figure>
-          <ul className={s.macs}>
-            {t.studio.items.map((m, i) => (
-              <li key={m.title} className={`rv${i ? ` d${i}` : ""}`}>
-                <Mockup shot={shotOf(m.shot)} locale={locale} sizes="(max-width: 900px) 92vw, 33vw" />
-                <h3>{m.title}</h3>
-                <p>{m.text}</p>
-              </li>
-            ))}
-          </ul>
+          {/* Un seul grand MacBook, 3 onglets qui changent l'écran en fondu. */}
+          <div className="rv">
+            <StudioTabs items={t.studio.items.map((m) => ({ ...m, shot: shotOf(m.shot) }))} locale={locale} label={t.studio.label} />
+          </div>
           <p className={s.demo}>{t.demo}</p>
         </div>
       </section>
