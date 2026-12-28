@@ -4,7 +4,8 @@ import { projects } from "@/content/projects";
 import { siteUrl } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", ...projects.filter((p) => p.status === "published").map((p) => `/projets/${p.slug}`)];
+  // L’étude de cas RDV The App a sa propre route, hors de la liste des projets.
+  const pages = ["", "/projets/rdv-the-app", ...projects.filter((p) => p.status === "published").map((p) => `/projets/${p.slug}`)];
 
   return pages.flatMap((path) =>
     locales.map((lang) => ({
