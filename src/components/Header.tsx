@@ -23,9 +23,13 @@ export default function Header({ locale, dict }: HeaderProps) {
   const target: Locale = locale === "fr" ? "en" : "fr";
   const switchHref = pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${target}`);
   const home = `/${locale}`;
+  // Sur une étude de cas, « Réalisations » est surligné.
+  const inWork = pathname.includes("/projets/");
+  // Étude de cas RDV The App : barre sur fond crème.
+  const cream = pathname.endsWith("/projets/rdv-the-app");
 
   const links = [
-    { href: `${home}#realisations`, label: dict.realisations },
+    { href: `${home}#realisations`, label: dict.realisations, on: inWork },
     { href: `${home}#services`, label: dict.services },
     { href: `${home}#apropos`, label: dict.about },
   ];
@@ -41,7 +45,7 @@ export default function Header({ locale, dict }: HeaderProps) {
         return r.top <= y && r.bottom >= y;
       });
       bar.classList.toggle("on-dark", on);
-      const band = document.querySelector<HTMLElement>(".hero-band");
+      const band = document.querySelector<HTMLElement>(".hero");
       const r = band?.getBoundingClientRect();
       bar.classList.toggle("on-band", !on && !!r && r.bottom >= y);
       // Transparente seulement tout en haut : dès qu'on défile, le texte ne doit pas passer dessous.
@@ -81,14 +85,14 @@ export default function Header({ locale, dict }: HeaderProps) {
   const close = () => setOpen(false);
 
   return (
-    <header className={`top${open ? " menu-open" : ""}`} ref={ref}>
-      <Link className="who" href={home} onClick={close}>
+    <header className={`top${cream ? " cream" : ""}${open ? " menu-open" : ""}`} ref={ref}>
+      <Link className="who" href={`${home}#top`} onClick={close}>
         {dict.tagline}
       </Link>
 
       <nav className="main-nav" aria-label="Navigation">
         {links.map((l) => (
-          <Link key={l.href} href={l.href}>{l.label}</Link>
+          <Link key={l.href} href={l.href} className={l.on ? "on" : undefined}>{l.label}</Link>
         ))}
       </nav>
 

@@ -12,7 +12,7 @@ type Item = { tab: string; title: string; text: string; shot: Shot };
  * Le studio sur un seul grand MacBook : 3 onglets (Éditeur · Espace de l'équipe · Ligues)
  * qui changent l'écran en fondu. Navigation au clavier : flèches gauche/droite.
  */
-export default function StudioTabs({ items, locale, label }: { items: Item[]; locale: Locale; label: string }) {
+export default function StudioTabs({ items, locale, label, note }: { items: Item[]; locale: Locale; label: string; note: string }) {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const id = useId();
@@ -51,6 +51,7 @@ export default function StudioTabs({ items, locale, label }: { items: Item[]; lo
 
       <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${active}`} className={s.tabPanel}>
         <div className={s.macStage} style={{ aspectRatio: `${first.width} / ${first.height}` }}>
+          <p className={`hand ${s.hand} ${s.studioNote}`} aria-hidden="true">{note}</p>
           {items.map((item, i) => (
             <Image
               key={item.tab}
@@ -64,8 +65,9 @@ export default function StudioTabs({ items, locale, label }: { items: Item[]; lo
           ))}
         </div>
         <div className={s.tabText} aria-live="polite">
-          <h3>{items[active].title}</h3>
-          <p>{items[active].text}</p>
+          <h3>
+            {items[active].title}. <span>{items[active].text}</span>
+          </h3>
         </div>
       </div>
     </div>

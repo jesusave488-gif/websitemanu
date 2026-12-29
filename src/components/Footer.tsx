@@ -3,7 +3,7 @@ import { site, whatsappLink } from "@/content/site";
 import Logo from "./Logo";
 import SocialIcon from "./SocialIcon";
 
-/** (05) Contact — un seul bloc — puis un pied de page minimal. */
+/** (05) Contact — un seul bloc, avec un très grand titre — puis la signature et le retour en haut. */
 export default function Footer({ dict }: { dict: Dictionary }) {
   const wa = whatsappLink();
 
@@ -12,17 +12,21 @@ export default function Footer({ dict }: { dict: Dictionary }) {
       <div className="cta wrap">
         <p className="k"><b>(05)</b><span>{dict.contact.label}</span></p>
         <div>
-          <h2>{dict.contact.title}</h2>
+          <h2>
+            {dict.contact.title[0]}
+            <span>{dict.contact.title[1]}</span>
+          </h2>
           <p className="text">{dict.contact.text}</p>
           <div className="actions">
-            <a className="btn fill" href={wa} target="_blank" rel="noopener noreferrer">
+            <a className="btn fill big" href={wa} target="_blank" rel="noopener noreferrer">
               <span>{dict.contact.whatsappCta}</span>
               <span className="ic" aria-hidden="true">↗</span>
             </a>
-            <a className="btn line" href={`mailto:${site.email}`}>
+            <a className="btn line big" href={`mailto:${site.email}`}>
               <span>{dict.contact.emailCta}</span>
               <span className="ic" aria-hidden="true">✉</span>
             </a>
+            <p className="hand" aria-hidden="true">{dict.contact.note}</p>
           </div>
           <p className="info">
             <a href={`mailto:${site.email}`}>{site.email}</a>
@@ -46,7 +50,7 @@ export default function Footer({ dict }: { dict: Dictionary }) {
       </div>
 
       <div className="copy wrap">
-        <Logo size={48} className="logo" />
+        <Logo size={88} className="logo" />
         <p>
           © {site.year} {site.name} · <a href="#top">{dict.footer.backToTop}</a>
         </p>

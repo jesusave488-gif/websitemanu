@@ -19,10 +19,19 @@ export const site = {
 
   // Déposez votre photo dans public/images/ puis indiquez son chemin ici,
   // par exemple "/images/portrait.png" (PNG détouré conseillé). Laissez vide pour afficher l'emplacement.
-  portrait: "/images/portrait.png",
+  portrait: "/images/portrait.webp",
 
-  // Ligne « Ils m'ont fait confiance », sous les réalisations.
-  clients: ["Zeyhii", "VIP Tribe", "Ayo Agency", "WoPAs", "IDRI", "AMD", "Camp Régional", "International Relief"],
+  // Bande « Ils m'ont fait confiance » (logos qui défilent) : public/images/logos/clients/.
+  clients: [
+    { name: "Zeyhii", src: "/images/logos/clients/zeyhii.png", width: 681, height: 240 },
+    { name: "VIP Tribe", src: "/images/logos/clients/viptribe.png", width: 323, height: 240 },
+    { name: "Ayo Agency", src: "/images/logos/clients/ayo.png", width: 502, height: 240 },
+    { name: "WoPAs", src: "/images/logos/clients/wopas.png", width: 391, height: 240 },
+    { name: "Camp Régional", src: "/images/logos/clients/camp.png", width: 423, height: 237 },
+    { name: "International Relief", src: "/images/logos/clients/ir.png", width: 820, height: 240 },
+    { name: "Jeber", src: "/images/logos/clients/jeber.png", width: 803, height: 239 },
+    { name: "IOID", src: "/images/logos/clients/ioid.png", width: 707, height: 240 },
+  ],
 };
 
 /**

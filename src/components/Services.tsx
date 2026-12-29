@@ -1,73 +1,68 @@
-import type { ReactNode } from "react";
+"use client";
+
+import Image from "next/image";
+import { useId, useState } from "react";
 import type { Dictionary } from "@/i18n";
 import type { ServiceId } from "@/content/services";
 
+type Thumb = { src: string; name: string };
+
 type ServicesProps = {
   dict: Dictionary["services"];
-  items: { id: ServiceId; number: string }[];
+  exampleAlt: string;
+  items: { id: ServiceId; number: string; thumb?: Thumb }[];
 };
 
-const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+/**
+ * (02) Services, sur fond bleu nuit : l'intro et une note manuscrite à gauche,
+ * les 5 services en accordéon à droite. Un seul service ouvert à la fois (le premier par défaut) ;
+ * il montre sa description et une petite vignette de projet.
+ */
+export default function Services({ dict, exampleAlt, items }: ServicesProps) {
+  const [open, setOpen] = useState(0);
+  const id = useId();
 
-/** Une icône simple par service. */
-const icons: Record<ServiceId, ReactNode> = {
-  web: (
-    <svg viewBox="0 0 24 24" {...stroke}>
-      <rect x="3" y="4.5" width="18" height="15" rx="2" />
-      <path d="M3 9h18M7 13h6M7 16h4" />
-    </svg>
-  ),
-  brand: (
-    <svg viewBox="0 0 24 24" {...stroke}>
-      <path d="M12 3 6.5 9.5 9 18h6l2.5-8.5z" />
-      <circle cx="12" cy="11" r="1.6" />
-      <path d="M12 3v6.4M9 21h6" />
-    </svg>
-  ),
-  documents: (
-    <svg viewBox="0 0 24 24" {...stroke}>
-      <path d="M8 3h7l4 4v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
-      <path d="M14.5 3v4.5H19M9.5 12h6M9.5 15.5h6" />
-    </svg>
-  ),
-  dataviz: (
-    <svg viewBox="0 0 24 24" {...stroke}>
-      <path d="M4 20h16M7 16v-5M11 16V7M15 16v-3M19 16V9" />
-    </svg>
-  ),
-  motion: (
-    <svg viewBox="0 0 24 24" {...stroke}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="m10 8.5 5 3.5-5 3.5z" />
-    </svg>
-  ),
-};
-
-/** (02) Services : cinq cartes sur fond bleu nuit. */
-export default function Services({ dict, items }: ServicesProps) {
   return (
-    <section className="services dark sec wrap" id="services">
-      <ul className="svc-grid">
-        <li className="svc-intro rv">
+    <section className="services dark sec" id="services">
+      <div className="wrap svc">
+        <div className="svc-intro">
           <p className="k"><b>(02)</b><span>{dict.label}</span></p>
-          <h2 className="title">{dict.title}</h2>
-        </li>
+          <h2 className="h-lg">{dict.title}</h2>
+          <p className="hand" aria-hidden="true">{dict.note}</p>
+        </div>
 
-        {items.map((item, i) => {
-          const text = dict.items[item.id];
-          return (
-            <li key={item.id} className={`svc-card rv${["", " d1", " d2"][(i + 1) % 3]}`}>
-              <span className="svc-top">
-                <span className="svc-icon" aria-hidden="true">{icons[item.id]}</span>
-                <span className="svc-n">{item.number}</span>
-              </span>
-              <h3 className="svc-title">{text.title}</h3>
-              <p className="svc-text">{text.description}</p>
-            </li>
-          );
-        })}
-      </ul>
-
+        <ol className="acc">
+          {items.map((item, i) => {
+            const text = dict.items[item.id];
+            const isOpen = i === open;
+            return (
+              <li key={item.id} className={isOpen ? "open" : undefined}>
+                <h3>
+                  <button
+                    type="button"
+                    id={`${id}-b${i}`}
+                    aria-expanded={isOpen}
+                    aria-controls={`${id}-p${i}`}
+                    onClick={() => setOpen(isOpen ? -1 : i)}
+                  >
+                    <span className="n">{item.number}</span>
+                    <span className="t">{text.title}</span>
+                    <span className="pm" aria-hidden="true" />
+                  </button>
+                </h3>
+                <div id={`${id}-p${i}`} role="region" aria-labelledby={`${id}-b${i}`} className="panel" hidden={!isOpen}>
+                  <p>{text.description}</p>
+                  {item.thumb ? (
+                    <div className="thumb">
+                      <Image src={item.thumb.src} alt={`${exampleAlt} ${item.thumb.name}`} fill sizes="220px" />
+                    </div>
+                  ) : null}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
     </section>
   );
 }

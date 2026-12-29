@@ -35,18 +35,32 @@ const en: Dictionary = {
     seal: "Web & graphic designer · Scroll · ",
     sealLabel: "Scroll to the work",
     portraitAlt: "Portrait of Emmanuel KIKI, web and graphic designer in Cotonou",
+    photoLabel: ["Cotonou, Benin", "remote · EN / FR"],
   },
   realisations: {
     label: "Work",
-    title: "Real projects, measurable results.",
+    title: ["Real projects,", "measurable results."],
     subtitle: "A selection of collaborations with startups, NGOs and international organisations.",
     clients: "Trusted by",
     coverAlt: "Project visual",
     caseStudy: "See the case study",
+    viewLabel: "Project view",
+    grid: "Grid",
+    list: "List",
+    more: "More projects",
+    isNew: "New",
+    caseTag: "Case study",
+    role: "Role",
+    year: "Year",
+    countries: "Countries",
+    featuredRole: "Design & front-end",
+    featuredNote: "the app + the studio, all coded ↓",
+    exampleAlt: "Example:",
   },
   services: {
     label: "Services",
     title: "What I can do for you.",
+    note: "one contact, from idea to launch",
     items: {
       web: {
         title: "Websites & apps",
@@ -72,7 +86,7 @@ const en: Dictionary = {
   },
   method: {
     label: "Process",
-    title: "How we work together.",
+    title: ["How we work", "together."],
     steps: [
       {
         title: "Talk",
@@ -96,7 +110,7 @@ const en: Dictionary = {
   },
   about: {
     label: "About",
-    title: "Graphic designer first, developer second.",
+    title: ["Graphic designer first,", "developer second."],
     paragraphs: [
       "I started in graphic design, then learned web development at Epitech. Today I do both: I design your materials and, when needed, I build them. What I enjoy most are useful projects, the ones that help an organisation explain what it does better.",
     ],
@@ -104,14 +118,17 @@ const en: Dictionary = {
     certificate: "Certificate ↗",
     toolsLabel: "Tools",
     tools: ["Figma", "Adobe InDesign", "Illustrator", "Photoshop", "After Effects", "Next.js", "React"],
+    toolsHighlight: ["Next.js", "React"],
+    place: "Cotonou, Benin · in French and English",
   },
   contact: {
     label: "Contact",
-    title: "Got a project in mind? Let's talk.",
+    title: ["Got a project in mind?", "Let's talk."],
     text: "Whether it's an idea to shape or a project ready to start, write to me: I'll get back to you quickly.",
     whatsappCta: "Message me on WhatsApp",
     emailCta: "Send an email",
     location: "Cotonou, Benin",
+    note: "← I reply fast!",
   },
   footer: {
     backToTop: "Back to top ↑",

@@ -79,12 +79,31 @@ const fr = {
   back: "← Toutes les réalisations",
   demo: "Données et visuels de démonstration",
 
+  // Sommaire collant : id de section → libellé.
+  toc: {
+    label: "Sommaire de l'étude de cas",
+    items: [
+      { id: "contexte", label: "Contexte" },
+      { id: "rendezvous", label: "Le rendez-vous" },
+      { id: "decisions", label: "Décisions" },
+      { id: "autour", label: "Autour" },
+      { id: "studio", label: "Studio" },
+      { id: "identite", label: "Identité" },
+      { id: "parcours", label: "Parcours" },
+      { id: "resultats", label: "Résultats" },
+    ],
+  },
+
   hero: {
     kicker: "Étude de cas · Ligue pour la Lecture de la Bible",
     name: "RDV The App",
-    title: "Un rendez-vous quotidien avec Dieu, repensé pour la jeunesse francophone.",
+    title: ["Un rendez-vous quotidien avec Dieu,", "repensé pour la jeunesse francophone."],
     lead: "Une application et un studio de rédaction pour vivre chaque matin, en 20 minutes environ, la méditation de RDV The Book, avec des jeunes de 14 pays.",
     cta: "Essayer le prototype",
+    secondary: "Voir le parcours",
+    // Notes manuscrites autour du téléphone (décoratives).
+    notes: { book: "le livre reste au centre ↓", streak: "la série motive ↓", week: "↑ on voit sa semaine" },
+    visualLabel: "L'écran Aujourd'hui de RDV The App, entouré de quatre éléments de l'interface : le compteur de jeunes du matin, la série de jours, la carte RDV The Book et la semaine en cours",
     facts: [
       { label: "Mon rôle", value: "Design, prototypage et front-end : Manu KIKI" },
       { label: "Développement", value: "À venir" },
@@ -95,23 +114,28 @@ const fr = {
 
   context: {
     label: "Contexte et enjeu",
-    title: "Un guide aimé, un public qui a changé.",
+    title: ["Un guide aimé,", "un public qui a changé."],
     paragraphs: [
       "Depuis toujours, RDV The Book accompagne les jeunes dans leur lecture quotidienne de la Bible.",
       "L'application qui le prolonge avait été pensée loin de son public réel : des jeunes d'Afrique francophone, sur smartphone, souvent avec une connexion limitée. La Ligue voulait un rendez-vous qui leur ressemble, sans remplacer le livre, et qui relie chaque jeune à la Ligue de son pays.",
     ],
     figures: [
-      { value: "20", unit: "min", label: "chaque matin, à son rythme" },
-      { value: "4", unit: "étapes", label: "la méthode du livre" },
-      { value: "14", unit: "pays", label: "une app commune" },
-      { value: "365", unit: "jours", label: "de méditations préparées dans le studio" },
+      { value: "20", unit: "min", label: "par jour : le temps d'un rendez-vous complet, chaque matin, à son rythme" },
+      { value: "4", unit: "étapes", label: "Fais une pause, Lis ta Bible, Médite, Vis-le : la méthode du livre" },
+      { value: "14", unit: "pays", label: "une seule app, reliée à la Ligue de chaque pays" },
+      { value: "365", unit: "jours", label: "une méditation préparée pour chaque jour de l'année, dans le studio" },
     ],
+    figuresLabel: "Le rendez-vous en chiffres",
+    photoNote: "sur smartphone, avec peu de data",
   },
 
   steps: {
     label: "Le rendez-vous en 4 étapes",
-    title: "Un écran par étape, une seule chose à faire.",
+    title: ["Un écran par étape,", "une seule chose à faire."],
     intro: "Environ 20 minutes chaque matin. Chacun va à son rythme.",
+    notes: { progress: "l'avancement toujours visible", book: "renvoi au livre ↓" },
+    caption: "Au défilement, le téléphone suit l'étape",
+    show: "Afficher l'étape",
     items: [
       { title: "Fais une pause", text: "Une prière pour commencer, et des chants à écouter avec leurs paroles.", shot: "pause" },
       { title: "Lis ta Bible", text: "Le passage du jour à lire ou à écouter, en plusieurs versions. On peut surligner un verset.", shot: "bible" },
@@ -127,7 +151,7 @@ const fr = {
 
   decisions: {
     label: "Mes décisions",
-    title: "Ce que j'ai choisi, et ce que j'ai écarté.",
+    title: ["Ce que j'ai choisi,", "et ce que j'ai écarté."],
     problem: "Le problème",
     kept: "Option retenue",
     dropped: "Option écartée",
@@ -155,40 +179,46 @@ const fr = {
 
   around: {
     label: "Autour de la méditation",
-    title: "Ce qui fait revenir le lendemain.",
+    title: ["Ce qui fait revenir", "le lendemain."],
     items: [
-      "La fin du rendez-vous célèbre la série de jours et rappelle les défis à vivre.",
-      "Le journal garde les réflexions, les notes vocales et les versets surlignés.",
-      "Les archives permettent de rattraper un jour manqué.",
-      "La communauté relie les jeunes d'un même pays à leur Ligue.",
+      { lead: "La fin du rendez-vous", text: "célèbre la série de jours et rappelle les défis à vivre." },
+      { lead: "Le journal", text: "garde les réflexions, les notes vocales et les versets surlignés." },
+      { lead: "Les archives", text: "permettent de rattraper un jour manqué." },
+      { lead: "La communauté", text: "relie les jeunes d'un même pays à leur Ligue." },
     ],
   },
 
   video: {
     label: "La vidéo de présentation",
-    title: "Le rendez-vous en mouvement.",
+    title: ["Le rendez-vous", "en mouvement."],
     caption: "Vidéo verticale de présentation, pensée pour être partagée sur les réseaux.",
     play: "Lire",
     pause: "Pause",
     soundOn: "Activer le son",
     soundOff: "Couper le son",
     fallback: "Votre navigateur ne peut pas lire cette vidéo.",
+    note: "format story, prêt à partager →",
   },
 
   studio: {
     label: "Le studio",
-    title: "Derrière l'app, un studio pour préparer toute l'année.",
+    title: ["Derrière l'app,", "un studio pour préparer toute l'année."],
     intro: "Le calendrier des 365 jours montre ce qui est publié, programmé, à relire ou encore à écrire. L'éditeur suit les 4 étapes du rendez-vous, avec un aperçu en direct sur un téléphone.",
     items: [
       { tab: "Éditeur", title: "Écrire en voyant le résultat", text: "L'éditeur en 4 étapes et son aperçu en direct.", shot: "macEditeur" },
       { tab: "Espace de l'équipe", title: "L'espace de l'équipe", text: "Ce qui attend l'équipe de rédaction chaque jour.", shot: "macAccueil" },
       { tab: "Ligues", title: "Les Ligues nationales", text: "La modération du mur d'encouragement de chaque pays.", shot: "macCommunaute" },
     ],
+    note: "aperçu en direct, comme sur le téléphone ↘",
+    cards: [
+      { title: "Le calendrier de l'année", text: "Publié, programmé, à relire ou à écrire.", shot: "combo" },
+      { title: "La communauté", text: "L'équipe vérifie les sujets de prière que les jeunes signalent.", shot: "macCommunaute" },
+    ],
   },
 
   identity: {
     label: "Identité et système",
-    title: "Chaleureux, jeune et recueilli.",
+    title: ["Chaleureux, jeune", "et recueilli."],
     text: "Des couleurs nettes pour les actions, des photos de lever de soleil, et une typographie qui distingue la Parole du reste du texte.",
     colorsLabel: "Couleurs",
     colors: [
@@ -211,7 +241,7 @@ const fr = {
 
   process: {
     label: "Le parcours du projet",
-    title: "De l'idée à la vidéo de présentation.",
+    title: ["De l'idée", "à la vidéo de présentation."],
     // date : à compléter (ex. « Sept. 2026 ») ; laissée vide, elle ne s'affiche pas.
     milestones: [
       { title: "Cadrage", text: "Vision, périmètre et public.", date: "" },
@@ -225,7 +255,7 @@ const fr = {
 
   next: {
     label: "Résultats et prochaines étapes",
-    title: "Un prototype complet, pas encore une app publiée.",
+    title: ["Un prototype complet,", "pas encore une app publiée."],
     doneLabel: "Ce qui est fait",
     done: [
       "Le parcours mobile complet, réel et cliquable",
@@ -240,8 +270,11 @@ const fr = {
       "Publier l'application sur l'App Store et Google Play",
     ],
     status: "Prototype — publication sur l'App Store et Google Play à venir",
+    // Barre segmentée : « 4 faits · 3 à venir » (nombres tirés des deux listes).
+    doneWord: "faits",
+    todoWord: "à venir",
     learnedLabel: "Ce que ce projet m'a appris",
-    learned: "Porter un projet de bout en bout m'a appris à décider tôt, à écrire avant de dessiner, et à tester vite avec un vrai prototype.",
+    learned: ["Porter un projet de bout en bout m'a appris", "à décider tôt, à écrire avant de dessiner, et à tester vite avec un vrai prototype."],
   },
 
   nextProject: { label: "Projet suivant", name: "Zeyhii", type: "Identité de marque" },
@@ -259,12 +292,29 @@ const en: RdvDict = {
   back: "← All work",
   demo: "Demo data and visuals",
 
+  toc: {
+    label: "Case study contents",
+    items: [
+      { id: "contexte", label: "Context" },
+      { id: "rendezvous", label: "The meditation" },
+      { id: "decisions", label: "Decisions" },
+      { id: "autour", label: "Around" },
+      { id: "studio", label: "Studio" },
+      { id: "identite", label: "Identity" },
+      { id: "parcours", label: "Timeline" },
+      { id: "resultats", label: "Results" },
+    ],
+  },
+
   hero: {
     kicker: "Case study · Scripture Union",
     name: "RDV The App",
-    title: "A daily time with God, redesigned for French-speaking young people.",
+    title: ["A daily time with God,", "redesigned for French-speaking young people."],
     lead: "An app and an editorial studio to live the RDV The Book meditation every morning, in about 20 minutes, with young people from 14 countries.",
     cta: "Try the prototype",
+    secondary: "See the journey",
+    notes: { book: "the book stays at the heart ↓", streak: "the streak keeps you going ↓", week: "↑ see your week at a glance" },
+    visualLabel: "The RDV The App Today screen, surrounded by four interface elements: the morning counter, the day streak, the RDV The Book card and the current week",
     facts: [
       { label: "My role", value: "Design, prototyping and front-end: Manu KIKI" },
       { label: "Development", value: "To come" },
@@ -275,23 +325,28 @@ const en: RdvDict = {
 
   context: {
     label: "Context and challenge",
-    title: "A much-loved guide, an audience that has changed.",
+    title: ["A much-loved guide,", "an audience that has changed."],
     paragraphs: [
       "For years, RDV The Book has guided young people through their daily Bible reading.",
       "The app that extends it had been designed far from its real audience: young people in French-speaking Africa, on smartphones, often with limited connectivity. Scripture Union wanted a daily meditation that feels like them, without replacing the book, and that connects each young person to the League in their country.",
     ],
     figures: [
-      { value: "20", unit: "min", label: "every morning, at your own pace" },
-      { value: "4", unit: "steps", label: "the book's method" },
-      { value: "14", unit: "countries", label: "one shared app" },
-      { value: "365", unit: "days", label: "of meditations prepared in the studio" },
+      { value: "20", unit: "min", label: "a day: the time for a full session, every morning, at your own pace" },
+      { value: "4", unit: "steps", label: "Pause, Read your Bible, Reflect, Live it: the book's method" },
+      { value: "14", unit: "countries", label: "one app, linked to each country's League" },
+      { value: "365", unit: "days", label: "one devotion prepared for every day of the year, in the studio" },
     ],
+    figuresLabel: "The daily meeting in numbers",
+    photoNote: "on smartphones, with little data",
   },
 
   steps: {
     label: "The meditation in 4 steps",
-    title: "One screen per step, one thing to do.",
+    title: ["One screen per step,", "one thing to do."],
     intro: "About 20 minutes every morning. Everyone goes at their own pace.",
+    notes: { progress: "progress always visible", book: "points back to the book ↓" },
+    caption: "As you scroll, the phone follows the step",
+    show: "Show step",
     items: [
       { title: "Pause", text: "An opening prayer, and songs to listen to with their lyrics.", shot: "pause" },
       { title: "Read your Bible", text: "The day's passage to read or listen to, in several versions. You can highlight a verse.", shot: "bible" },
@@ -307,10 +362,10 @@ const en: RdvDict = {
 
   decisions: {
     label: "My decisions",
-    title: "What I chose, and what I set aside.",
+    title: ["What I chose,", "and what I set aside."],
     problem: "The problem",
-    kept: "Chosen",
-    dropped: "Set aside",
+    kept: "Chosen option",
+    dropped: "Rejected option",
     items: [
       {
         title: "A 4-step journey",
@@ -335,40 +390,46 @@ const en: RdvDict = {
 
   around: {
     label: "Around the meditation",
-    title: "What brings people back the next day.",
+    title: ["What brings people back", "the next day."],
     items: [
-      "The end of the meditation celebrates the day streak and recalls the challenges to live.",
-      "The journal keeps reflections, voice notes and highlighted verses.",
-      "The archive lets you catch up on a missed day.",
-      "The community connects young people from the same country to their League.",
+      { lead: "The end of the meditation", text: "celebrates the day streak and recalls the challenges to live." },
+      { lead: "The journal", text: "keeps reflections, voice notes and highlighted verses." },
+      { lead: "The archive", text: "lets you catch up on a missed day." },
+      { lead: "The community", text: "connects young people from the same country to their League." },
     ],
   },
 
   video: {
     label: "The presentation video",
-    title: "The meditation in motion.",
+    title: ["The meditation", "in motion."],
     caption: "Vertical presentation video, made to be shared on social media.",
     play: "Play",
     pause: "Pause",
     soundOn: "Turn sound on",
     soundOff: "Mute",
     fallback: "Your browser cannot play this video.",
+    note: "story format, ready to share →",
   },
 
   studio: {
     label: "The studio",
-    title: "Behind the app, a studio to prepare the whole year.",
+    title: ["Behind the app,", "a studio to prepare the whole year."],
     intro: "The 365-day calendar shows what is published, scheduled, to review or still to write. The editor follows the 4 steps of the meditation, with a live preview on a phone.",
     items: [
       { tab: "Editor", title: "Write while seeing the result", text: "The 4-step editor and its live preview.", shot: "macEditeur" },
       { tab: "Team space", title: "The team's space", text: "What awaits the editorial team each day.", shot: "macAccueil" },
       { tab: "Leagues", title: "National Leagues", text: "Moderating each country's encouragement wall.", shot: "macCommunaute" },
     ],
+    note: "live preview, just like on the phone ↘",
+    cards: [
+      { title: "The year's calendar", text: "Published, scheduled, to review or to write.", shot: "combo" },
+      { title: "The community", text: "The team reviews the prayer requests young people report.", shot: "macCommunaute" },
+    ],
   },
 
   identity: {
     label: "Identity and system",
-    title: "Warm, young and prayerful.",
+    title: ["Warm, young", "and prayerful."],
     text: "Clear colours for actions, sunrise photos, and typography that sets Scripture apart from the rest of the text.",
     colorsLabel: "Colours",
     colors: [
@@ -391,7 +452,7 @@ const en: RdvDict = {
 
   process: {
     label: "Project timeline",
-    title: "From the idea to the presentation video.",
+    title: ["From the idea", "to the presentation video."],
     milestones: [
       { title: "Framing", text: "Vision, scope and audience.", date: "" },
       { title: "Mockups", text: "Journey and app screens.", date: "" },
@@ -404,7 +465,7 @@ const en: RdvDict = {
 
   next: {
     label: "Results and next steps",
-    title: "A complete prototype, not yet a published app.",
+    title: ["A complete prototype,", "not yet a published app."],
     doneLabel: "Done",
     done: [
       "The complete mobile journey, real and clickable",
@@ -419,8 +480,10 @@ const en: RdvDict = {
       "Publish the app on the App Store and Google Play",
     ],
     status: "Prototype — App Store and Google Play release to come",
+    doneWord: "done",
+    todoWord: "to come",
     learnedLabel: "What this project taught me",
-    learned: "Leading a project end to end taught me to decide early, to write before designing, and to test quickly with a real prototype.",
+    learned: ["Leading a project end to end taught me", "to decide early, to write before designing, and to test quickly with a real prototype."],
   },
 
   nextProject: { label: "Next project", name: "Zeyhii", type: "Brand identity" },

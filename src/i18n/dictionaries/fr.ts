@@ -37,18 +37,35 @@ const fr = {
     seal: "Designer web & graphique · Défilez · ",
     sealLabel: "Défiler vers les réalisations",
     portraitAlt: "Portrait d'Emmanuel KIKI, designer web et graphique à Cotonou",
+    // Étiquette posée en bas de la photo (deux lignes).
+    photoLabel: ["Cotonou, Bénin", "à distance · FR / EN"],
   },
   realisations: {
     label: "Réalisations",
-    title: "Des projets concrets, des résultats mesurables.",
+    // Titres en deux tons : [couleur principale, fin en gris].
+    title: ["Des projets concrets,", "des résultats mesurables."],
     subtitle: "Une sélection de collaborations avec des startups, des ONG et des organisations internationales.",
     clients: "Ils m'ont fait confiance",
     coverAlt: "Visuel du projet",
     caseStudy: "Voir l'étude de cas",
+    viewLabel: "Affichage des projets",
+    grid: "Grille",
+    list: "Liste",
+    more: "Plus de projets",
+    isNew: "Nouveau",
+    caseTag: "Étude de cas",
+    role: "Rôle",
+    year: "Année",
+    countries: "Pays",
+    featuredRole: "Design & front-end",
+    // Note manuscrite (décorative) sur la carte à la une.
+    featuredNote: "l'app + le studio, tout codé ↓",
+    exampleAlt: "Exemple :",
   },
   services: {
     label: "Services",
     title: "Ce que je peux faire pour vous.",
+    note: "un seul interlocuteur, de l'idée à la mise en ligne",
     items: {
       web: {
         title: "Sites web & applications",
@@ -74,7 +91,7 @@ const fr = {
   },
   method: {
     label: "Méthode",
-    title: "Comment on travaille ensemble.",
+    title: ["Comment on travaille", "ensemble."],
     steps: [
       {
         title: "Échanger",
@@ -98,7 +115,7 @@ const fr = {
   },
   about: {
     label: "À propos",
-    title: "Graphiste d'abord, développeur ensuite.",
+    title: ["Graphiste d'abord,", "développeur ensuite."],
     paragraphs: [
       "J'ai commencé par le graphisme, puis j'ai appris le développement web à Epitech. Aujourd'hui, je fais les deux : je conçois vos supports et, quand il le faut, je les code. J'aime surtout les projets utiles, ceux qui aident une organisation à mieux expliquer ce qu'elle fait.",
     ],
@@ -106,14 +123,18 @@ const fr = {
     certificate: "Certificat ↗",
     toolsLabel: "Outils",
     tools: ["Figma", "Adobe InDesign", "Illustrator", "Photoshop", "After Effects", "Next.js", "React"],
+    // Outils mis en avant (pastilles bleu clair).
+    toolsHighlight: ["Next.js", "React"],
+    place: "Cotonou, Bénin · en français et en anglais",
   },
   contact: {
     label: "Contact",
-    title: "Un projet en tête ? Parlons-en.",
+    title: ["Un projet en tête\u00a0?", "Parlons-en."],
     text: "Que ce soit une idée à préciser ou un projet prêt à démarrer, écrivez-moi : je vous réponds rapidement.",
     whatsappCta: "Écrire sur WhatsApp",
     emailCta: "Envoyer un email",
     location: "Cotonou, Bénin",
+    note: "← je réponds vite !",
   },
   footer: {
     backToTop: "Retour en haut ↑",

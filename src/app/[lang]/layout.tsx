@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Inter, IBM_Plex_Mono } from "next/font/google";
+import { Caveat, Inter, IBM_Plex_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
@@ -12,7 +12,6 @@ import "../globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
-  style: ["normal", "italic"],
   variable: "--font-inter",
   display: "swap",
 });
@@ -22,6 +21,16 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
   variable: "--font-plex-mono",
   display: "swap",
+});
+
+// Notes manuscrites (décoratives) de l'accueil et de l'étude de cas.
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["500", "700"],
+  variable: "--font-caveat",
+  display: "swap",
+  // Décorative : chargée sans bloquer le premier affichage.
+  preload: false,
 });
 
 type LayoutProps = {
@@ -82,7 +91,7 @@ export default async function LangLayout({ children, params }: LayoutProps) {
 
   return (
     // suppressHydrationWarning : la classe "js" est posée par EffectsInit avant React.
-    <html lang={lang} className={`${inter.variable} ${plexMono.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={`${inter.variable} ${plexMono.variable} ${caveat.variable}`} suppressHydrationWarning>
       <body id="top">
         <EffectsInit />
         <a href="#main" className="skip-link">
